@@ -709,10 +709,11 @@ if [ -z "${NIGHTFALL_ROTATE:-}" ]; then
 fi
 export NIGHTFALL_ROTATE
 
-# Back up / Restore is a Slate feature: it exists because the Slate is a
-# keyboardless tablet with no other way to get a safety copy of itself, and
-# it is not wanted on a general PC (Bob's call). So the menu row shows on a
-# Nocturne and is hidden on any board that says it is something else. Same
+# Back up / Restore is a feature of Bob's touch machines: it exists because a
+# tablet has no easy way to get a safety copy of itself, and it is not wanted
+# on a general PC (Bob's call). So the menu row shows on a Nocturne (the
+# Slate) and a Joxer (the HP x360 convertible), and is hidden on any board
+# that says it is something else. Same
 # fail-safe as the rotation default: a board name that cannot be read at all
 # keeps the historical behaviour (shown), so a missing sysfs file can never
 # take a feature away from the machine it was built for. Precedence, most
@@ -738,8 +739,10 @@ if [ -z "${NIGHTFALL_BACKUP:-}" ]; then
                                  stage "backup menu on (default: board name unreadable, assuming the Slate)" ;;
         1:Nocturne*|1:nocturne*) NIGHTFALL_BACKUP=1
                                  stage "backup menu on (default: board is a Nocturne)" ;;
+        1:Joxer*|1:joxer*)       NIGHTFALL_BACKUP=1
+                                 stage "backup menu on (default: board is a Joxer)" ;;
         *)                       NIGHTFALL_BACKUP=0
-                                 stage "backup menu off (default: board is '${_board}', not a Nocturne)" ;;
+                                 stage "backup menu off (default: board is '${_board}', not a Nocturne or Joxer)" ;;
     esac
 fi
 export NIGHTFALL_BACKUP

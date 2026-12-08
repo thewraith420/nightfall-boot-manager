@@ -936,6 +936,9 @@ echo "=== 25. Back up / Restore is shown on the Slate and hidden elsewhere ==="
 # can never take a feature away from the machine it was built for.
 setup env envdump 0 0; dmi 'Nocturne\n'; run
 nfe | grep -q "ENV_BACKUP=1" && ok "a Nocturne shows the backup menu" || bad "Nocturne: $(nfe | grep ENV_)"
+setup env envdump 0 0; dmi 'Joxer\n'; run
+nfe | grep -q "ENV_BACKUP=1" && ok "a Joxer shows the backup menu" || bad "Joxer: $(nfe | grep ENV_)"
+nfe | grep -q "ENV_ROTATE=0 " && ok "a Joxer is not rotated like the Slate" || bad "Joxer rotation: $(nfe | grep ENV_)"
 setup env envdump 0 0; dmi 'PRIME Z390-A\n'; run
 nfe | grep -q "ENV_BACKUP=0" && ok "a desktop board hides it" || bad "desktop: $(nfe | grep ENV_)"
 setup env envdump 0 0; dmi '\n'; run
