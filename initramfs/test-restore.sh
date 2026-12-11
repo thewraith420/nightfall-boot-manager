@@ -78,6 +78,7 @@ out | grep -q "MARKER_EXTRACT.*--exclude=/boot/nightfall" \
 out | grep -q "MARKER_EXTRACT.*--exclude=/boot/grub/custom.cfg" \
   && ok "keeps Nightfall's GRUB entry (an old backup would not have it)" || bad "would drop Nightfall's menu entry"
 out | grep -q "MARKER_EXTRACT.*-xpf" && ok "extracts preserving permissions" || bad "no -p"
+out | grep -q "MARKER_EXTRACT.*--xattrs --xattrs-include=\\* --acls" && ok "restores xattrs and ACLs" || bad "extracted without xattrs/ACLs"
 out | grep -qE "MARKER_EXTRACT [^ ]+ /usr/bin/tar" \
   && ok "runs the target's GNU tar by absolute path, not busybox's applet" \
   || bad "bare or wrong tar path: $(out | grep -oE "MARKER_EXTRACT [^ ]+ [^ ]+" | head -1)"

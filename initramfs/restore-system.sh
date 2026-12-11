@@ -142,6 +142,7 @@ say "extracting (this takes a while - do not power off)"
 chroot "$root" "$TAR" \
     --checkpoint=50000 --checkpoint-action=echo \
     --totals \
+    --xattrs --xattrs-include='*' --acls \
     --exclude=boot/nightfall --exclude=boot/grub/custom.cfg \
     --exclude=/boot/nightfall --exclude=/boot/grub/custom.cfg \
     --exclude=mnt --exclude=proc --exclude=sys --exclude=dev --exclude=run \

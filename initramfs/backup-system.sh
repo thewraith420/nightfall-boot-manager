@@ -170,11 +170,16 @@ archive=/mnt/$BACKUP_DIR/$name.tar
 # past what df said was in use (113GB written against a 60GB total, on the
 # x360), the space check above is meaningless, and a restore fills the holes
 # in on disk. Extraction needs no flag to put them back.
+# Nor are xattrs or ACLs: without these three flags file capabilities,
+# ACLs and Android's own attributes are dropped without a word. The include
+# pattern matters on both sides - tar's default pattern is user.* only,
+# which leaves out security.capability.
 say "writing $archive (this takes a while - the source stays read-only)"
 chroot "$root" "$TAR" \
     --checkpoint=50000 --checkpoint-action=echo \
     --totals \
     --sparse \
+    --xattrs --xattrs-include='*' --acls \
     --exclude=/proc --exclude=/sys --exclude=/dev --exclude=/run \
     --exclude=/tmp --exclude=/mnt --exclude=/media --exclude=/lost+found \
     --exclude=/swapfile --exclude=/swap.img \
