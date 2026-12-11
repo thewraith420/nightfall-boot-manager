@@ -69,6 +69,9 @@ rc=$(run)
 [ "$rc" = 0 ] && ok "runs to completion" || bad "failed with room available: $(out | tail -2)"
 out | grep -q "MARKER_TAR.*--exclude=/mnt" && ok "excludes the target mount (no self-swallowing)" || bad "missing /mnt exclusion"
 out | grep -q "MARKER_TAR.*--exclude=/proc" && ok "excludes pseudo-filesystems" || bad "missing /proc exclusion"
+# Without it the holes in a disk image are archived as zeros, and the archive
+# outgrows both the space check and the progress total.
+out | grep -q "MARKER_TAR.*--sparse" && ok "keeps sparse files sparse" || bad "tar run without --sparse"
 # 30.5GB of an 86GB archive on the real machine - Timeshift's own
 # snapshot store, which lives on the same disk this archive exists to
 # survive the loss of.

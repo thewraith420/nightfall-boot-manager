@@ -165,10 +165,16 @@ archive=/mnt/$BACKUP_DIR/$name.tar
 # total lets the UI turn them into "50 GB of 86 GB" instead.
 [ -n "${used_k:-}" ] && say "nightfall-total-kb: $used_k"
 
+# --sparse is NOT tar's default. Without it every hole in a sparse file (a
+# VM or Android disk image) is written out as real zeros: the archive grows
+# past what df said was in use (113GB written against a 60GB total, on the
+# x360), the space check above is meaningless, and a restore fills the holes
+# in on disk. Extraction needs no flag to put them back.
 say "writing $archive (this takes a while - the source stays read-only)"
 chroot "$root" "$TAR" \
     --checkpoint=50000 --checkpoint-action=echo \
     --totals \
+    --sparse \
     --exclude=/proc --exclude=/sys --exclude=/dev --exclude=/run \
     --exclude=/tmp --exclude=/mnt --exclude=/media --exclude=/lost+found \
     --exclude=/swapfile --exclude=/swap.img \
